@@ -1,0 +1,684 @@
+{
+ "title": "TARVIK WL-120 Wrap-Around Labeler",
+ "subtitle": "Interactive exploded view · concept product",
+ "package": "pro",
+ "model": "models/wl120.glb",
+ "units": "m",
+ "accent": "#d23a31",
+ "scene": "showroom",
+ "autoSpin": false,
+ "camera": {
+  "theta": -0.62,
+  "phi": 0.98
+ },
+ "sizeLabel": "Machine size",
+ "parts": [
+  {
+   "node": "Label_Roll",
+   "name": "Label roll",
+   "category": "Label head",
+   "explode": [
+    0.12,
+    0.62,
+    -0.05
+   ],
+   "description": "The printed labels, wound on a 76 mm core. It feeds the machine until the touchscreen says it is nearly empty.",
+   "partNo": "WL120-900",
+   "listName": "Label roll (sample)",
+   "hideSize": false
+  },
+  {
+   "node": "Unwind_Reel",
+   "name": "Unwind reel",
+   "category": "Label head",
+   "explode": [
+    0.12,
+    0.42,
+    -0.05
+   ],
+   "description": "Holds the label roll and lets it turn freely. A light brake stops it from running on when the web stops.",
+   "partNo": "WL120-310"
+  },
+  {
+   "node": "Label_Web",
+   "name": "Label web",
+   "category": "Label head",
+   "explode": [
+    0.0,
+    0.3,
+    0.0
+   ],
+   "description": "The strip of labels on its backing paper. The labels leave it at the peel plate, and only the empty paper goes on to the rewind reel.",
+   "partNo": "WL120-905",
+   "listName": "Label web (sample)",
+   "hideSize": true,
+   "sectionCap": false
+  },
+  {
+   "node": "Rewind_Reel",
+   "name": "Backing paper rewind",
+   "category": "Label head",
+   "explode": [
+    -0.16,
+    0.36,
+    -0.1
+   ],
+   "description": "Winds up the empty backing paper after the labels have come off. Slide the full coil off and throw it away.",
+   "partNo": "WL120-320"
+  },
+  {
+   "node": "Dancer_Arm",
+   "name": "Dancer arm",
+   "category": "Label head",
+   "explode": [
+    -0.02,
+    0.62,
+    -0.16
+   ],
+   "description": "A spring-loaded arm that keeps the web tight while the machine starts and stops with every bottle.",
+   "partNo": "WL120-330"
+  },
+  {
+   "node": "Guide_Rollers",
+   "name": "Guide rollers",
+   "category": "Label head",
+   "explode": [
+    0.0,
+    0.86,
+    -0.02
+   ],
+   "description": "Three smooth rollers that lead the web around the head and keep it straight.",
+   "partNo": "WL120-340",
+   "qty": 3,
+   "listName": "Guide roller",
+   "hideSize": true
+  },
+  {
+   "node": "Drive_Roller",
+   "name": "Drive roller",
+   "category": "Label head",
+   "explode": [
+    -0.22,
+    0.6,
+    0.0
+   ],
+   "description": "The rubber roller that pulls the web. It feeds exactly one label for each bottle. Wear part: when the rubber is smooth, labels start to drift.",
+   "partNo": "WL120-350"
+  },
+  {
+   "node": "Nip_Roller",
+   "name": "Nip roller",
+   "category": "Label head",
+   "explode": [
+    -0.22,
+    0.86,
+    -0.06
+   ],
+   "description": "Presses the backing paper against the drive roller so it can't slip.",
+   "partNo": "WL120-355"
+  },
+  {
+   "node": "Label_Sensor",
+   "name": "Label gap sensor",
+   "category": "Label head",
+   "explode": [
+    -0.1,
+    1.02,
+    0.02
+   ],
+   "description": "Sees the gap between two labels and tells the drive roller where to stop.",
+   "partNo": "WL120-360"
+  },
+  {
+   "node": "Peel_Plate",
+   "name": "Peel plate",
+   "category": "Label head",
+   "explode": [
+    0.1,
+    0.92,
+    0.1
+   ],
+   "description": "The backing paper turns sharply around its thin edge. The label is too stiff to follow, so it comes off and meets the bottle. Keep the edge clean and free of nicks.",
+   "partNo": "WL120-370"
+  },
+  {
+   "node": "Head_Plate",
+   "name": "Head plate",
+   "category": "Label head",
+   "explode": [
+    0.0,
+    0.14,
+    -0.1
+   ],
+   "description": "The stainless plate that carries the whole label head.",
+   "partNo": "WL120-300"
+  },
+  {
+   "node": "Head_Column",
+   "name": "Height adjustment",
+   "category": "Label head",
+   "explode": [
+    0.0,
+    0.0,
+    -0.62
+   ],
+   "description": "Turn the handwheel to move the label head up or down for another bottle or label height.",
+   "partNo": "WL120-305"
+  },
+  {
+   "node": "Label_Motor",
+   "name": "Label drive motor",
+   "category": "Label head",
+   "explode": [
+    -0.34,
+    0.0,
+    -0.4
+   ],
+   "description": "Stepper motor that turns the drive roller. It starts and stops once per label.",
+   "partNo": "WL120-380"
+  },
+  {
+   "node": "Wrap_Belt",
+   "name": "Wrap belt",
+   "category": "Wrap station",
+   "explode": [
+    0.38,
+    0.62,
+    0.02
+   ],
+   "description": "Runs twice as fast as the conveyor, so it rolls each bottle along the pad and smooths the label on. Wear part.",
+   "partNo": "WL120-410"
+  },
+  {
+   "node": "Wrap_Unit",
+   "name": "Wrap belt drive",
+   "category": "Wrap station",
+   "explode": [
+    0.38,
+    0.3,
+    0.02
+   ],
+   "description": "Two rollers and a small motor that keep the wrap belt moving.",
+   "partNo": "WL120-400"
+  },
+  {
+   "node": "Pressure_Pad",
+   "name": "Pressure pad",
+   "category": "Wrap station",
+   "explode": [
+    0.1,
+    0.1,
+    0.62
+   ],
+   "description": "A soft foam pad on the other side. The bottle rolls along it while the belt presses the label down. Wear part: change it when the foam goes hard or flat.",
+   "partNo": "WL120-420"
+  },
+  {
+   "node": "Guide_Rails",
+   "name": "Guide rails",
+   "category": "Conveyor",
+   "explode": [
+    0.0,
+    0.5,
+    0.26
+   ],
+   "description": "Keep the bottles in line on the way in and out. They move in and out for other bottle sizes.",
+   "partNo": "WL120-210",
+   "hideSize": true,
+   "listName": "Guide rail set"
+  },
+  {
+   "node": "Timing_Screw",
+   "name": "Timing screw",
+   "category": "Conveyor",
+   "explode": [
+    -0.22,
+    0.1,
+    0.62
+   ],
+   "description": "Takes the queue of bottles and opens it up to an even distance, one bottle per turn. Its pockets fit one bottle size, so it is changed together with the bottle.",
+   "partNo": "WL120-230"
+  },
+  {
+   "node": "Screw_Drive",
+   "name": "Timing screw drive",
+   "category": "Conveyor",
+   "explode": [
+    -0.22,
+    0.0,
+    0.42
+   ],
+   "description": "Motor and two bearing brackets that turn the timing screw in step with the conveyor.",
+   "partNo": "WL120-235"
+  },
+  {
+   "node": "Bottle_Sensor",
+   "name": "Bottle sensor",
+   "category": "Conveyor",
+   "explode": [
+    -0.02,
+    0.06,
+    0.4
+   ],
+   "description": "Sees each bottle leave the screw and tells the label head to feed the next label.",
+   "partNo": "WL120-240"
+  },
+  {
+   "node": "Conveyor_Chain",
+   "name": "Conveyor chain",
+   "category": "Conveyor",
+   "explode": [
+    0.0,
+    0.3,
+    0.26
+   ],
+   "description": "Flat plastic slats, 82 mm wide, that carry the bottles. Wear part: check it for stretch once a year.",
+   "partNo": "WL120-220",
+   "listName": "Conveyor chain (set)"
+  },
+  {
+   "node": "Drive_Shaft",
+   "name": "Drive shaft",
+   "category": "Conveyor",
+   "explode": [
+    0.34,
+    0.1,
+    0.26
+   ],
+   "description": "The toothed wheel and shaft at the outfeed end. It pulls the chain.",
+   "partNo": "WL120-225"
+  },
+  {
+   "node": "Idler_Shaft",
+   "name": "Idler shaft",
+   "category": "Conveyor",
+   "explode": [
+    -0.34,
+    0.1,
+    0.26
+   ],
+   "description": "The turning wheel at the infeed end, where the chain comes back up.",
+   "partNo": "WL120-226"
+  },
+  {
+   "node": "Conveyor_Motor",
+   "name": "Conveyor gearmotor",
+   "category": "Conveyor",
+   "explode": [
+    0.44,
+    0.0,
+    -0.1
+   ],
+   "description": "Motor and gearbox on the drive shaft. The speed is set on the touchscreen.",
+   "partNo": "WL120-250"
+  },
+  {
+   "node": "Conveyor_Frame",
+   "name": "Conveyor frame",
+   "category": "Conveyor",
+   "explode": [
+    0.0,
+    0.06,
+    0.26
+   ],
+   "description": "Two aluminum side plates with the wear strips the chain slides on.",
+   "partNo": "WL120-200",
+   "shell": true
+  },
+  {
+   "node": "Touchscreen",
+   "name": "Touchscreen and stop button",
+   "category": "Controls",
+   "explode": [
+    0.4,
+    0.1,
+    0.3
+   ],
+   "description": "Start, stop, speed and saved settings for each bottle. The red button stops everything at once.",
+   "partNo": "WL120-510"
+  },
+  {
+   "node": "Signal_Light",
+   "name": "Signal light",
+   "category": "Controls",
+   "explode": [
+    0.4,
+    0.3,
+    0.3
+   ],
+   "description": "Green: running. Amber: the label roll is nearly empty. Red: stopped.",
+   "partNo": "WL120-520"
+  },
+  {
+   "node": "Control_Panel",
+   "name": "Control panel",
+   "category": "Controls",
+   "explode": [
+    0.0,
+    -0.02,
+    1.02
+   ],
+   "description": "The controller, the drives for the motors and the wiring, on one plate inside the cabinet.",
+   "partNo": "WL120-500"
+  },
+  {
+   "node": "Cabinet_Door",
+   "name": "Cabinet door",
+   "category": "Frame",
+   "explode": [
+    -0.62,
+    0.0,
+    0.92
+   ],
+   "description": "Opens to the electrical parts. Switch the power off first.",
+   "partNo": "WL120-110",
+   "shell": true,
+   "sectionMetal": true
+  },
+  {
+   "node": "Machine_Frame",
+   "name": "Cabinet and feet",
+   "category": "Frame",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "description": "Stainless steel cabinet on four adjustable feet. It carries everything else.",
+   "partNo": "WL120-100",
+   "shell": true
+  },
+  {
+   "node": "Sample_Bottles",
+   "name": "Sample bottles",
+   "category": "Not part of the machine",
+   "explode": [
+    0.0,
+    0.66,
+    0.26
+   ],
+   "description": "330 ml round bottles, added to show how the machine works. The drink and its label are made up.",
+   "example": true
+  }
+ ],
+ "line": {
+  "r": 0.0325,
+  "y0": 0.9,
+  "xs0": -0.534,
+  "q": 0.067,
+  "P": 0.125,
+  "S": 4,
+  "tack": 0.1,
+  "L": 0.17,
+  "Lp": 0.173,
+  "n": 13,
+  "rest": 0.45,
+  "sMin": -2,
+  "sOut": 10.55,
+  "ly0": 0.94,
+  "ly1": 1.02,
+  "chainP": 0.0381,
+  "chainR": 0.0485,
+  "chainX": 0.6858,
+  "chainY": 0.8495,
+  "adv0": 0.1125,
+  "roll": 0.3,
+  "period": 1.0,
+  "screwAt": [
+   -0.35,
+   0.985,
+   0.0645
+  ],
+  "rollers": [
+   {
+    "node": "Label_Roll",
+    "at": [
+     0.211,
+     -0.4
+    ],
+    "r": 0.11014,
+    "dir": 1
+   },
+   {
+    "node": "Unwind_Reel",
+    "at": [
+     0.211,
+     -0.4
+    ],
+    "r": 0.11014,
+    "dir": 1
+   },
+   {
+    "node": "Rewind_Reel",
+    "at": [
+     -0.3,
+     -0.3
+    ],
+    "r": 0.06,
+    "dir": 1
+   },
+   {
+    "node": "Roller_G1",
+    "at": [
+     0.061,
+     -0.47
+    ],
+    "r": 0.012,
+    "dir": -1
+   },
+   {
+    "node": "Roller_D",
+    "at": [
+     -0.079,
+     -0.4
+    ],
+    "r": 0.012,
+    "dir": -1
+   },
+   {
+    "node": "Roller_G3",
+    "at": [
+     -0.044,
+     -0.135
+    ],
+    "r": 0.012,
+    "dir": -1
+   },
+   {
+    "node": "Roller_G4",
+    "at": [
+     -0.045,
+     -0.082
+    ],
+    "r": 0.01,
+    "dir": 1
+   },
+   {
+    "node": "Drive_Roller",
+    "at": [
+     -0.115,
+     -0.215
+    ],
+    "r": 0.022,
+    "dir": -1
+   },
+   {
+    "node": "Roller_N",
+    "at": [
+     -0.092664,
+     -0.243868
+    ],
+    "r": 0.014,
+    "dir": 1
+   }
+  ],
+  "beltK": 61.89830731632646
+ },
+ "enquiry": {
+  "email": "nadiv@flowstackautomations.com",
+  "subject": "Spare parts enquiry: TARVIK WL-120",
+  "orderRef": "WL-120"
+ },
+ "bomMerge": true,
+ "cutaway": {
+  "axis": "z",
+  "pos": 0.84
+ },
+ "specs": [
+  [
+   "Speed",
+   "up to 120 bottles/min"
+  ],
+  [
+   "Bottles",
+   "round, 20 to 110 mm across"
+  ],
+  [
+   "Label height",
+   "up to 100 mm"
+  ],
+  [
+   "Label roll",
+   "up to 220 mm, 76 mm core"
+  ],
+  [
+   "Conveyor",
+   "82 mm flat-top chain"
+  ],
+  [
+   "Power",
+   "230 V, 0.9 kW"
+  ],
+  [
+   "Frame",
+   "stainless steel"
+  ],
+  [
+   "Weight",
+   "210 kg"
+  ]
+ ],
+ "baseEditionName": "Signal Red",
+ "editions": [
+  {
+   "label": "Cobalt Blue",
+   "materials": {
+    "TarvikRed": {
+     "color": "#1f4f94"
+    },
+    "ScrewPlastic": {
+     "color": "#d9dee2"
+    }
+   }
+  }
+ ],
+ "features": {
+  "scenes": [
+   "showroom",
+   "blueprint"
+  ]
+ },
+ "guide": [
+  {
+   "title": "How it works",
+   "text": "Bottles run from left to right. Each one takes a label at the peel plate and rolls between the belt and the pad. Press Next to change the wear parts.",
+   "parts": [],
+   "view": "iso"
+  },
+  {
+   "title": "Stop and clear the line",
+   "text": "Press Stop, wait for the green light to go out, then take the bottles off the conveyor.",
+   "parts": [
+    "Sample_Bottles"
+   ],
+   "focus": "Sample_Bottles"
+  },
+  {
+   "title": "Take off the label roll",
+   "text": "Cut the web, undo the knob and lift the roll straight up. Pull the rest of the web out of the head.",
+   "parts": [
+    "Label_Roll",
+    "Label_Web"
+   ],
+   "focus": "Label_Roll",
+   "hide": [
+    "Sample_Bottles"
+   ]
+  },
+  {
+   "title": "Empty the rewind",
+   "text": "Lift off the coil of used backing paper. Do this every time you change the roll.",
+   "parts": [
+    "Rewind_Reel"
+   ],
+   "focus": "Rewind_Reel",
+   "hide": [
+    "Sample_Bottles"
+   ]
+  },
+  {
+   "title": "Check the rollers",
+   "text": "Swing the nip roller away. Clean glue off both rollers. If the rubber on the drive roller is shiny or cracked, change it.",
+   "parts": [
+    "Nip_Roller",
+    "Drive_Roller"
+   ],
+   "focus": "Drive_Roller",
+   "hide": [
+    "Sample_Bottles"
+   ]
+  },
+  {
+   "title": "Check the peel plate",
+   "text": "Run a fingernail along the thin edge. A nick tears the backing paper, so change the plate if you feel one.",
+   "parts": [
+    "Peel_Plate"
+   ],
+   "focus": "Peel_Plate",
+   "hide": [
+    "Sample_Bottles"
+   ]
+  },
+  {
+   "title": "Change the wrap belt",
+   "text": "Slip the old belt off its two rollers and put the new one on. It should sit flat and not touch the plate.",
+   "parts": [
+    "Wrap_Belt"
+   ],
+   "focus": "Wrap_Belt",
+   "hide": [
+    "Sample_Bottles"
+   ]
+  },
+  {
+   "title": "Change the pressure pad",
+   "text": "Loosen the two black knobs and pull the pad out to the front. Change it when the foam is hard or flat.",
+   "parts": [
+    "Pressure_Pad"
+   ],
+   "focus": "Pressure_Pad",
+   "hide": [
+    "Sample_Bottles"
+   ]
+  },
+  {
+   "title": "Another bottle size?",
+   "text": "The timing screw fits one bottle size. Change it together with the settings on the touchscreen.",
+   "parts": [
+    "Timing_Screw"
+   ],
+   "focus": "Timing_Screw",
+   "hide": [
+    "Sample_Bottles"
+   ]
+  },
+  {
+   "title": "Ready to run",
+   "text": "Put the parts back in the reverse order, thread the new web and run ten bottles to check the labels.",
+   "parts": [],
+   "view": "iso",
+   "together": true
+  }
+ ],
+ "note": "TARVIK is an original concept product made for this demo, not a real brand. The part numbers and specifications are examples."
+}
