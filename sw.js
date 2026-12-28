@@ -1,5 +1,5 @@
 /* Offline viewer: made by tools-offline.py, re-run it after changes. */
-var V = "viewer-f54b486396", FILES = ["./", "index.html", "viewer.js", "product.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "vendor/three.min.js", "vendor/js/math/SimplexNoise.js", "vendor/js/postprocessing/Pass.js", "vendor/js/postprocessing/SSAOPass.js", "vendor/js/postprocessing/UnrealBloomPass.js", "vendor/js/loaders/GLTFLoader.js", "vendor/js/environments/RoomEnvironment.js", "vendor/js/shaders/LuminosityHighPassShader.js", "vendor/js/shaders/CopyShader.js", "vendor/js/shaders/SSAOShader.js", "models/wl120.glb"];
+var V = "viewer-70ee108e5f", FILES = ["./", "index.html", "viewer.js", "product.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "vendor/three.min.js", "vendor/js/math/SimplexNoise.js", "vendor/js/postprocessing/Pass.js", "vendor/js/postprocessing/SSAOPass.js", "vendor/js/postprocessing/UnrealBloomPass.js", "vendor/js/loaders/GLTFLoader.js", "vendor/js/environments/RoomEnvironment.js", "vendor/js/shaders/LuminosityHighPassShader.js", "vendor/js/shaders/CopyShader.js", "vendor/js/shaders/SSAOShader.js", "models/wl120.glb"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
 });

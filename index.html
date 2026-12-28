@@ -147,6 +147,38 @@
     #bom{top:96px}
   }
 </style>
+<style>
+/* Animated buttons, labeler demo only (Nadiv, 28 Dec 2026). Same buttons, same places. patch_viewer.py puts this into index.html. */
+.btn,.chip{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border-color:rgba(190,205,222,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 3px rgba(0,0,0,.28);
+  transition:transform .18s cubic-bezier(.2,.9,.3,1.4),box-shadow .2s,border-color .2s,background .2s,color .2s}
+.btn{border-radius:11px;font-weight:600} .chip{font-weight:500}
+.top .btn{background:linear-gradient(180deg,rgba(48,56,66,.86),rgba(22,27,34,.86));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.btn::after,.chip::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.32),transparent);transform:skewX(-18deg);opacity:0;pointer-events:none}
+@media (hover:hover){
+  .btn:not(:disabled):hover,.chip:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--acc) 70%,#fff 10%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 14px rgba(0,0,0,.32)}
+  .btn:not(:disabled):hover::after,.chip:hover::after{animation:sheen .65s ease-out}
+}
+.btn:not(:disabled):active,.chip:active{transform:scale(.94);transition-duration:.06s}
+.btn.pri{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 84%,#fff),var(--acc) 55%,color-mix(in srgb,var(--acc) 82%,#000));border-color:color-mix(in srgb,var(--acc) 75%,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 10px color-mix(in srgb,var(--acc) 38%,transparent)}
+.chip[aria-pressed="true"],.btn[aria-pressed="true"]{color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 62%,transparent),color-mix(in srgb,var(--acc) 36%,transparent));border-color:var(--acc);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 0 3px color-mix(in srgb,var(--acc) 20%,transparent),0 2px 8px rgba(0,0,0,.3)}
+.top .btn[aria-pressed="true"]{background:linear-gradient(180deg,rgba(48,56,66,.92),rgba(22,27,34,.92));box-shadow:inset 0 -2px 0 var(--acc),inset 0 1px 0 rgba(255,255,255,.14)}
+/* Animate: a play sign that turns into moving bars while the machine runs */
+[data-t="animate"]{padding-left:25px!important}
+[data-t="animate"]::before{content:'';position:absolute;left:11px;top:50%;width:9px;height:10px;margin-top:-5px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+[data-t="animate"][aria-pressed="true"]::before{clip-path:none;background:linear-gradient(currentColor,currentColor) 0 100%/2px 40% no-repeat,linear-gradient(currentColor,currentColor) 50% 100%/2px 100% no-repeat,linear-gradient(currentColor,currentColor) 100% 100%/2px 60% no-repeat;animation:bars .7s ease-in-out infinite alternate}
+#bGuide{animation:invite 1.8s ease-out 2.2s 3}
+.dock .btn,.dock .chip,.top .btn{animation:rise .45s cubic-bezier(.2,.8,.3,1.1) backwards}
+.dock .grp>:nth-child(2){animation-delay:.04s}.dock .grp>:nth-child(3){animation-delay:.08s}.dock .grp>:nth-child(4){animation-delay:.12s}.dock .grp>:nth-child(5){animation-delay:.16s}.dock .grp>:nth-child(6){animation-delay:.2s}.dock .grp>:nth-child(n+7){animation-delay:.24s}
+#bGuide.btn{animation:rise .45s backwards,invite 1.8s ease-out 2.2s 3}
+.row-p{transition:background .15s,transform .18s} @media (hover:hover){.row-p:hover{transform:translateX(3px)}}
+input[type=range]{transition:filter .2s} input[type=range]:hover{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--acc) 60%,transparent))}
+@keyframes sheen{0%{left:-60%;opacity:1}100%{left:120%;opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes bars{0%{background-size:2px 40%,2px 100%,2px 60%}50%{background-size:2px 90%,2px 45%,2px 100%}100%{background-size:2px 60%,2px 80%,2px 35%}}
+@keyframes invite{0%{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 14px transparent}}
+@media (prefers-reduced-motion:reduce){.btn,.chip,.btn::after,.chip::after,[data-t="animate"]::before,#bGuide.btn,.row-p{animation:none!important;transition:none!important}}
+@media (min-width:821px) and (max-width:1080px){.dock .chip{padding:5px 8px}[data-t="animate"]{padding-left:22px!important}[data-t="animate"]::before{left:9px}.dock .grp{gap:4px}.dock .row{gap:7px}.dock .btn{padding:7px 10px}}
+</style>
 </head>
 <body data-config="product.json">
 <canvas id="c" tabindex="0" aria-label="Interactive 3D product viewer"></canvas>

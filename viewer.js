@@ -518,7 +518,9 @@ function start(cfg) {
         n.add(piv); return piv; }
       function meshesOf(key, mat) { var p = parts.filter(function (q) { return q.key === key; })[0]; return p ? p.meshes.filter(function (m) { return asArr(m.material)[0].userData.name === mat; }) : []; }
       function ownMap(m) { var t = m.material.map.clone(); t.needsUpdate = true; m.material.map = t; return { t: t, u0: t.offset.x }; }   // textures are shared between parts: give the moving ones their own
-      var webs = meshesOf('Label_Web', 'LabelPrint'), src = webs[0] && webs[0].material, artMap = src && src.map.clone(), web = webs.map(ownMap), belt = meshesOf('Wrap_Belt', 'WrapBelt').map(ownMap);
+      var webs = meshesOf('Label_Web', 'LabelPrint'), src = webs[0] && webs[0].material, artMap = src && src.map.clone(), under = function (m, name) { for (; m; m = m.parent) if (m.name === name) return true; return false; },
+        web = webs.filter(function (m) { return !under(m, 'In_Print'); }).map(ownMap), belt = meshesOf('Wrap_Belt', 'WrapBelt').map(ownMap);
+      var wound = pivot('Roll_Wound', [O.reel.at[0], 0, O.reel.at[1]]), rollP = pivot('Label_Roll', [O.reel.at[0], 0, O.reel.at[1]]), hubP = pivot('Unwind_Reel', [O.reel.at[0], 0, O.reel.at[1]]);
       var rolls = O.rollers.map(function (r) { return { n: pivot(r.node, [r.at[0], 0, r.at[1]]), k: r.dir / r.r }; });
       var screw = pivot('Timing_Screw', O.screwAt), drv = pivot('Drive_Shaft', [O.chainX, O.chainY, 0]), idl = pivot('Idler_Shaft', [-O.chainX, O.chainY, 0]);
       var top = pivot('Chain_Top', [0, 0, 0]), bot = pivot('Chain_Bottom', [0, 0, 0]), ea = pivot('Chain_EndA', [-O.chainX, O.chainY, 0]), eb = pivot('Chain_EndB', [O.chainX, O.chainY, 0]);
@@ -538,6 +540,58 @@ function start(cfg) {
         n.add(wrap); n.parent.add(hold); hold.add(tail);
         bots.push({ n: n, i: i, wrap: wrap, tail: tail, hold: hold, y: n.position.y, z: n.position.z });
       })(i);
+      /* second round, 28 Dec 2026: the label roll gets smaller, runs low (amber), the machine stops and a new roll drops in.
+         O.reel = { at, R, Rc (core), q: where the web meets the first roller, a0, sTip, sIn, y, N: labels per roll (few, so it happens soon) } */
+      var E = O.reel, frac = 1, adv1 = 0, advT = 0, angle = 0, lift0 = 0, chg = 0, mode = '', inMesh = [], skin = null;
+      (function () {
+        var p = parts.filter(function (q) { return q.key === 'Label_Web'; })[0], lr = parts.filter(function (q) { return q.key === 'Label_Roll'; })[0]; if (!p || !lr || !artMap) return;
+        p.meshes.forEach(function (m) { var pr = under(m, 'In_Print'), bk = under(m, 'In_Back'); if (!pr && !bk) return;
+          for (var o = m; o && o !== p.node; o = o.parent) { o.position.set(0, 0, 0); o.scale.set(1, 1, 1); o.quaternion.set(0, 0, 0, 1); }
+          var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(12), 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(new Float32Array(12), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(8), 2)); g.setIndex(pr ? [0, 1, 2, 2, 1, 3] : [0, 2, 1, 2, 3, 1]);
+          m.geometry = g; m.frustumCulled = false; var mt = asArr(m.material)[0]; mt.vertexColors = false; mt.side = THREE.FrontSide; mt.needsUpdate = true; if (pr) { mt.map = artMap.clone(); mt.map.repeat.set(1, 1); mt.map.offset.set(0, 0); mt.map.needsUpdate = true; } inMesh.push({ m: m, g: g, pr: pr }); });
+        lr.meshes.forEach(function (m) { if (asArr(m.material)[0].userData.name === 'LabelPrint') { skin = ownMap(m); skin.k0 = skin.t.repeat.x; } });
+      })();
+      function reel(da) {
+        var R = Math.sqrt(E.Rc * E.Rc + (E.R * E.R - E.Rc * E.Rc) * frac), k = R / E.R, dx = E.q[0] - E.at[0], dz = E.q[1] - E.at[1], d = Math.hypot(dx, dz);
+        var a = Math.atan2(dz, dx) - Math.acos(R / d), a2 = Math.atan2(dz, dx) + Math.acos(R / d); function off(v) { return Math.abs(Math.atan2(Math.sin(v - E.a0), Math.cos(v - E.a0))); } if (off(a2) < off(a)) a = a2; a = E.a0 + Math.atan2(Math.sin(a - E.a0), Math.cos(a - E.a0));
+        var nx = Math.cos(a), nz = Math.sin(a), px = E.at[0] + R * nx, pz = E.at[1] + R * nz, len = Math.hypot(E.q[0] - px, E.q[1] - pz), ue = (E.sTip - E.sIn + O.adv0 + da) / O.Lp, us = ue + len / O.Lp;
+        angle += (da - advT) / R; advT = da;
+        wound.scale.set(k, 1, k); hubP.rotation.y = rollP.rotation.y = -angle; wound.rotation.y = angle; rollP.position.y = lift0;   // the wound part itself doesn't turn: its print is scrolled, so it always meets the web
+        if (skin) { var uA = (E.sTip + O.adv0) / O.Lp, o = (us - k * uA + (a - E.a0) * R / O.Lp); skin.t.repeat.x = skin.k0 * k; skin.t.offset.x = k * skin.u0 + o - Math.floor(o); }
+        inMesh.forEach(function (q) { var P = q.g.attributes.position, N = q.g.attributes.normal, U = q.g.attributes.uv, e = q.pr ? 0.0003 : 0, sg = q.pr ? 1 : -1, uf = Math.floor(ue);
+          [[px, pz, us], [E.q[0], E.q[1], ue]].forEach(function (c, i) { [0, 1].forEach(function (j) { P.setXYZ(2 * i + j, c[0] + nx * e, E.y[j], c[1] + nz * e); N.setXYZ(2 * i + j, nx * sg, 0, nz * sg); U.setXY(2 * i + j, c[2] - uf, j ? 1.0375 : -0.0375); }); });
+          P.needsUpdate = N.needsUpdate = U.needsUpdate = true; q.m.visible = lift0 === 0; });
+      }
+      // lamps, screen and status line
+      var lampM = {}; ['LampGreen', 'LampAmber', 'LampRed'].forEach(function (n) { var m = meshesOf('Signal_Light', n)[0]; if (m) { m = asArr(m.material)[0]; m.emissive.copy(m.color); m.userData.baseEmissive = m.emissive.getHex(); lampM[n] = m; } });
+      var scr = meshesOf('Touchscreen', 'ScreenOn')[0], scx = null, scT = null, scImg = null, shown = '', pill = $('#cycPill');
+      if (scr) { var sm = asArr(scr.material)[0]; if (sm.map && sm.map.image) { scImg = sm.map.image; var cv = document.createElement('canvas'); cv.width = scImg.width; cv.height = scImg.height; scx = cv.getContext('2d'); scT = new THREE.CanvasTexture(cv); scT.flipY = sm.map.flipY; scT.encoding = sm.map.encoding; scT.repeat.copy(sm.map.repeat); scT.offset.copy(sm.map.offset); scT.wrapS = scT.wrapT = sm.map.wrapS; sm.map = scT; } }
+      function screen(m, bars) {
+        if (!scx) return; var w = scImg.width, h = scImg.height, k = w / 768; scx.setTransform(1, 0, 0, 1, 0, 0); scx.drawImage(scImg, 0, 0); scx.setTransform(k, 0, 0, -k, 0, h);
+        var c = m === 'run' ? '#36c275' : m === '' ? '#8fa6b8' : '#f0a81e', t = { run: 'Running', low: 'Labels low', change: 'New roll', '': 'Ready' }[m];
+        scx.fillStyle = '#1d2d3b'; scx.fillRect(520, 0, 248, 76); scx.fillStyle = c; scx.beginPath(); scx.arc(546, 38, 13, 0, 7); scx.fill(); scx.fillStyle = '#fff'; scx.font = '600 32px Helvetica,Arial'; scx.fillText(t, 570, 49);
+        scx.fillStyle = '#0f1a24'; scx.fillRect(28, 150, 300, 110); scx.fillStyle = '#fff'; scx.font = '800 104px Helvetica,Arial'; scx.fillText(m === '' || m === 'change' ? '0' : '60', 34, 242);
+        scx.fillStyle = '#22384a'; scx.fillRect(34, 340, 700, 40); scx.fillStyle = bars > 0.3 ? '#36c275' : '#f0a81e'; scx.fillRect(34, 340, 700 * bars, 40); scT.needsUpdate = true;
+      }
+      function status(t) {
+        var amber = mode === 'low' || mode === 'change', key = mode + Math.ceil(frac * 20);
+        if (lampM.LampGreen) lampM.LampGreen.emissiveIntensity = mode === 'run' || mode === 'low' ? 0.75 : 0.12; if (lampM.LampAmber) lampM.LampAmber.emissiveIntensity = amber && (mode === 'change' || t % 0.8 < 0.45) ? 0.9 : 0.04; if (lampM.LampRed) lampM.LampRed.emissiveIntensity = 0.04;
+        if (key === shown) return; var was = shown.replace(/\d+$/, ''); shown = key; screen(mode, Math.ceil(frac * 20) / 20);
+        if (was === mode || !pill) return; pill.classList.toggle('gone', !amber); if (!amber) { pill.style.pointerEvents = 'none'; return; }
+        pill.textContent = mode === 'low' ? 'Labels running low (sped up for this demo)' : 'Machine stopped: new label roll going on ';
+        if (window.__guide) { var b = document.createElement('button'); b.className = 'chip'; b.style.marginLeft = '10px'; b.textContent = 'Show the steps'; b.onclick = function () { window.__guide.show(2); }; pill.appendChild(b); pill.style.pointerEvents = 'auto'; }
+        var hn = $('#hint'); if (hn) hn.classList.add('gone');
+      }
+      function newRoll() { frac = 1; lift0 = 0; chg = 0; adv1 = advNow; }
+      // Animate moves the camera in to the labels, and back out again if you haven't moved it yourself
+      var back = null, wasOn = false, clock = 0, advNow = 0;
+      ['pointerdown', 'wheel'].forEach(function (e) { canvas.addEventListener(e, function () { back = null; }, { passive: true }); });
+      function zoom(on, mex) {
+        var gd = $('#guide'), busy = mex > 0.02 || parts.some(function (p) { return p.exT > 0.02; }) || (gd && !gd.classList.contains('hide'));
+        if (on && !busy) { stopSpin(); back = { theta: camT.theta, phi: camT.phi, r: camT.r, tx: camT.tx, ty: camT.ty, tz: camT.tz }; var V = O.view, W = window.innerWidth, open = function (q) { return W > 820 && !$(q).classList.contains('hide'); }, free = W - (open('#parts') ? 252 : 0) - (open('#info') ? 302 : 0);
+          var hf = Math.tan(camera.fov * Math.PI / 360) * W / window.innerHeight, d = V.theta - camT.theta; camT.theta += Math.atan2(Math.sin(d), Math.cos(d)); camT.phi = V.phi; camT.r = Math.max(V.r, V.half / hf * W / free); camT.tx = V.at[0]; camT.ty = V.at[1]; camT.tz = V.at[2]; camK = 2.4; }
+        else if (!on && back) { if (!busy) { Object.assign(camT, back); camK = 3; } back = null; }
+      }
       function place(mex) {
         bots.forEach(function (b) {
           var s = O.sMin + (b.i + O.rest + tau) % O.n, x = bx(s), k = smooth((s - O.sMin) / 0.4) * (1 - smooth((s - O.sOut) / 0.35)), dx = Math.max(0, x - O.tack), wd = Math.min(dx, O.L), fr = Math.min(O.L - wd, wd);
@@ -547,16 +601,26 @@ function start(cfg) {
           if (b.tail.visible) { b.hold.position.set(x, b.y, b.z); var e = wd - seg / NS * O.L, A = b.tail.geometry.attributes, u0 = (wd - e) / O.Lp, u1 = (wd + fr) / O.Lp;   // the tail also covers the last bit of a strip that is not fully wound yet
             A.position.setX(0, e * 0.98); A.position.setX(1, e * 0.98); A.position.setX(2, -fr); A.position.setX(3, -fr); A.position.needsUpdate = true; A.uv.setX(0, u0); A.uv.setX(1, u0); A.uv.setX(2, u1); A.uv.setX(3, u1); A.uv.needsUpdate = true; }
         });
-        var ph = tau + O.rest - (st - Math.floor(st)), c = Math.floor(ph), adv = c * O.Lp + Math.min(2 * (ph - c) * O.P, O.Lp), d = tau * O.P, da = adv - O.adv0;
+        var ph = tau + O.rest - (st - Math.floor(st)), c = Math.floor(ph), adv = c * O.Lp + Math.min(2 * (ph - c) * O.P, O.Lp), d = tau * O.P, da = adv - O.adv0; advNow = da;
+        if (!chg) frac = clamp(1 - (da - adv1) / (E.N * O.Lp), 0, 1); reel(da);
         rolls.forEach(function (r) { r.n.rotation.y = -da * r.k; });
         web.forEach(function (w) { w.t.offset.x = w.u0 + (da / O.Lp) % 1; }); belt.forEach(function (w) { w.t.offset.x = w.u0 - (2 * d * O.beltK) % 1; });
         screw.rotation.x = -(tau % 1) * Math.PI * 2; drv.rotation.z = idl.rotation.z = -d / O.chainR;
         var q = d % O.chainP; top.position.x = q; bot.position.x = -q; ea.rotation.z = eb.rotation.z = -q / O.chainR;
       }
-      line = { place: place }; place(0);
+      line = { place: place, run: function (sec) { for (var i = 0; i < sec * 30; i++) updateLine(1 / 30, 0); return { mode: mode, frac: frac, chg: chg }; } }; window.__line = line; place(0);   // run: for tests, jumps ahead
       updateLine = function (dt, mex) {
-        rate += ((state.animate && mex < 0.02 ? 1 : 0) - rate) * (1 - Math.exp(-dt * 5)); if (rate < 0.002) rate = 0;
-        tau += dt * rate / O.period; if (rate > 0 || mex !== line.mex) place(mex); line.mex = mex;
+        clock += dt; if (state.animate !== wasOn) { wasOn = state.animate; zoom(wasOn, mex); }
+        if (back && parts.some(function (p) { return p.exT > 0.5; })) { back = null; var gd = $('#guide'); if (!gd || gd.classList.contains('hide')) { setView('iso'); camT.r = fitDist(); } }   // taken apart while zoomed in: show the whole machine
+        var on = state.animate && mex < 0.02, dirty = rate > 0 || mex !== line.mex;
+        if (!on && chg) { newRoll(); dirty = true; }
+        rate += ((on && frac > 0 && !chg ? 1 : 0) - rate) * (1 - Math.exp(-dt * 5)); if (rate < 0.002) rate = 0;
+        if (on && frac <= 0 && rate === 0 && !chg) chg = 0.001;
+        if (chg) { chg += dt; dirty = true;   // 0.8 s stopped, empty core up, new roll down
+          if (chg < 0.8) lift0 = 0.00001; else if (chg < 1.9) lift0 = 0.45 * smooth((chg - 0.8) / 1.1); else if (chg < 3.5) { frac = 1; lift0 = 0.45 * (1 - smooth((chg - 1.9) / 1.6)) + 0.00001; } else if (chg > 4.1) newRoll(); }
+        rollP.visible = !(chg > 1.75 && chg < 1.95);
+        mode = !on && rate === 0 ? '' : chg || frac <= 0 ? 'change' : frac < 0.32 ? 'low' : 'run'; status(clock);
+        tau += dt * rate / O.period; if (dirty) place(mex); line.mex = mex;
       };
     })();
 
@@ -1411,6 +1475,7 @@ function start(cfg) {
         var out = {};
         for (var k = 0; k <= gi; k++) (GUIDE[k].parts || []).forEach(function (n) { out[n] = 1; });
         parts.forEach(function (p) { p.exT = out[p.key] && !GUIDE[gi].together ? 1 : 0; p.userT.set(0, 0, 0); p.away = (GUIDE[gi].hide || []).indexOf(p.key) >= 0; });
+        var wt = GUIDE[gi].with || {}; Object.keys(wt).forEach(function (n) { var A = byKey[n], B = byKey[wt[n]]; if (A && B) A.userT.copy(B.dir).sub(A.dir); });
         isolated = null; refreshVis();
         slider.value = Math.round(meanT() * 100);
         var st = GUIDE[gi];

@@ -362,6 +362,18 @@
    "partNo": "WL120-500"
   },
   {
+   "node": "Power_Supply",
+   "name": "Power supply and transformer",
+   "category": "Controls",
+   "explode": [
+    0.7,
+    0.0,
+    0.8
+   ],
+   "description": "Turns the mains into the low voltage for the controller, the motors and the sensors. Sits on the cabinet floor.",
+   "partNo": "WL120-505"
+  },
+  {
    "node": "Cabinet_Door",
    "name": "Cabinet door",
    "category": "Frame",
@@ -370,7 +382,7 @@
     0.0,
     0.92
    ],
-   "description": "Opens to the electrical parts. Switch the power off first.",
+   "description": "Opens to the electrical parts. The red and yellow switch is the main switch: turn it off first.",
    "partNo": "WL120-110",
    "shell": true,
    "sectionMetal": true
@@ -397,7 +409,7 @@
     0.66,
     0.26
    ],
-   "description": "330 ml round bottles, added to show how the machine works. The drink and its label are made up.",
+   "description": "330 ml round glass bottles, added to show how the machine works. The drink and its label are made up.",
    "example": true
   }
  ],
@@ -424,30 +436,43 @@
   "adv0": 0.1125,
   "roll": 0.3,
   "period": 1.0,
+  "reel": {
+   "at": [
+    0.211,
+    -0.4
+   ],
+   "R": 0.11014,
+   "Rc": 0.047,
+   "q": [
+    0.0724489,
+    -0.473595
+   ],
+   "a0": 2.83733955,
+   "sTip": 0.75287685,
+   "sIn": 0.11172207,
+   "y": [
+    0.937,
+    1.023
+   ],
+   "N": 16
+  },
+  "view": {
+   "theta": -0.28,
+   "phi": 0.92,
+   "r": 1.25,
+   "half": 0.36,
+   "at": [
+    0.12,
+    0.97,
+    -0.08
+   ]
+  },
   "screwAt": [
    -0.35,
    0.985,
    0.0645
   ],
   "rollers": [
-   {
-    "node": "Label_Roll",
-    "at": [
-     0.211,
-     -0.4
-    ],
-    "r": 0.11014,
-    "dir": 1
-   },
-   {
-    "node": "Unwind_Reel",
-    "at": [
-     0.211,
-     -0.4
-    ],
-    "r": 0.11014,
-    "dir": 1
-   },
    {
     "node": "Rewind_Reel",
     "at": [
@@ -520,6 +545,17 @@
   "orderRef": "WL-120"
  },
  "bomMerge": true,
+ "kits": [
+  {
+   "partNo": "WL120-KIT1",
+   "name": "Wear parts kit: drive roller, wrap belt, pressure pad",
+   "parts": [
+    "Drive_Roller",
+    "Wrap_Belt",
+    "Pressure_Pad"
+   ]
+  }
+ ],
  "cutaway": {
   "axis": "z",
   "pos": 0.84
@@ -558,16 +594,27 @@
    "210 kg"
   ]
  ],
- "baseEditionName": "Signal Red",
+ "baseEditionName": "Graphite",
  "editions": [
+  {
+   "label": "Signal Red",
+   "materials": {
+    "DoorPaint": {
+     "color": "#a3211c"
+    },
+    "ScrewPlastic": {
+     "color": "#2f7fb8"
+    }
+   }
+  },
   {
    "label": "Cobalt Blue",
    "materials": {
-    "TarvikRed": {
+    "DoorPaint": {
      "color": "#1f4f94"
     },
-    "ScrewPlastic": {
-     "color": "#d9dee2"
+    "TarvikRed": {
+     "color": "#2a66bd"
     }
    }
   }
@@ -595,7 +642,7 @@
   },
   {
    "title": "Take off the label roll",
-   "text": "Cut the web, undo the knob and lift the roll straight up. Pull the rest of the web out of the head.",
+   "text": "Cut the web, undo the knob and lift the roll straight up. The rest of the web comes out with it.",
    "parts": [
     "Label_Roll",
     "Label_Web"
@@ -603,7 +650,10 @@
    "focus": "Label_Roll",
    "hide": [
     "Sample_Bottles"
-   ]
+   ],
+   "with": {
+    "Label_Web": "Label_Roll"
+   }
   },
   {
    "title": "Empty the rewind",
@@ -613,7 +663,8 @@
    ],
    "focus": "Rewind_Reel",
    "hide": [
-    "Sample_Bottles"
+    "Sample_Bottles",
+    "Label_Web"
    ]
   },
   {
@@ -625,7 +676,8 @@
    ],
    "focus": "Drive_Roller",
    "hide": [
-    "Sample_Bottles"
+    "Sample_Bottles",
+    "Label_Web"
    ]
   },
   {
@@ -636,7 +688,8 @@
    ],
    "focus": "Peel_Plate",
    "hide": [
-    "Sample_Bottles"
+    "Sample_Bottles",
+    "Label_Web"
    ]
   },
   {
@@ -647,7 +700,8 @@
    ],
    "focus": "Wrap_Belt",
    "hide": [
-    "Sample_Bottles"
+    "Sample_Bottles",
+    "Label_Web"
    ]
   },
   {
@@ -658,7 +712,8 @@
    ],
    "focus": "Pressure_Pad",
    "hide": [
-    "Sample_Bottles"
+    "Sample_Bottles",
+    "Label_Web"
    ]
   },
   {
@@ -669,7 +724,8 @@
    ],
    "focus": "Timing_Screw",
    "hide": [
-    "Sample_Bottles"
+    "Sample_Bottles",
+    "Label_Web"
    ]
   },
   {
